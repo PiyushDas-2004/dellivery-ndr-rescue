@@ -78,9 +78,12 @@ export function readWithRules(message: string, ctx: RuleContext = {}): RuleResul
   add("pay_cash", offline || (!intents.has("pay_online") && V.PAY_CASH.test(text)));
 
   if (intents.has("off_topic") && !slot && !V.WANTS.test(text)) day = null; // "today's cricket score"
-  if (never && day === "any") day = null; // "I did not order this, fix it soon"
+  // "I did not order this, fix it soon", "nobody ordered this tomorrow": the day means nothing.
+  if (never && (day === "any" || !V.WANTS.test(noMoney))) day = slot = null;
 
-  const refuses = !keep && (elsewhere || V.REFUSES.test(noMoney.replace(V.CALL_FIRST, " ")));
+  const parcelOnly = noMoney.replace(V.CALL_FIRST, " ").replace(new RegExp(V.NO_CASH.source, "giu"), " ");
+  const newMind = V.NEW_MIND.test(parcelOnly) && !V.WANTS.test(parcelOnly) && !day && !slot;
+  const refuses = !keep && (elsewhere || newMind || V.BACK_TO_SELLER.test(parcelOnly) || V.REFUSES.test(parcelOnly));
   // "Kal nahi chahiye, parso bhejo": a day that is still wanted beats "nahi chahiye".
   add("refuses_order", refuses && !((day || slot) && V.WANTS.test(noMoney.replace(V.REFUSES, " "))));
   add("wants_delivery", keep || (!refuses && !never && V.WANTS.test(noMoney)));

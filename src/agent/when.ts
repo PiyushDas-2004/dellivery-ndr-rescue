@@ -16,17 +16,17 @@ const N = `\\d{1,2}|${Object.keys(NUM).join("|")}`;
 /** "The next day" is tomorrow, except right after "tomorrow is not possible". Then it is the day after. */
 const NEXT_DAY = {
   latin: "next day|agle din|agla din|अगले दिन|अगला दिन",
-  tamil: "(?<!நாளை[\\p{L}\\p{M}]*\\s?)(?:அதுக்கு |அதற்கு )?(?:அடுத்த|மறு) ?(?:நாள்|தினம்)\\S*|(?:அதுக்கு|அதற்கு) ?(?:அப்புறம்|பிறகு)|adutha naal|maru ?naal",
+  tamil: "(?<!நாளை[\\p{L}\\p{M}]*\\s?)(?:அதுக்கு |அதற்கு )?(?:அடுத்த|மறு) ?(?:நாள்|தினம்)\\S*|(?:அதுக்கு|அதற்கு) ?(?:அப்புறம்|பிறகு)|adutha naal|maru ?naal|(?:adu|adhu|athu|indha naalu?|andha naalu?)kk?u (?:appuram|apram|aprom|pirag\\w*)|appuram naal\\w*",
 };
 const TOMORROW_REFUSED = new RegExp(
-  "(?<![\\p{L}\\p{M}])(?:tom+or+ow|tmrw|tmr|tom|kal|कल|நாளை\\S*|(?:அடுத்த|மறு) ?நாள்\\S*|naalaikku|naalai)(?:\\s+[\\p{L}\\p{M}]+){0,2}?\\s+(?:no|not|won'?t|can'?t|cannot|impossible|nahi|nahin|nhi|busy|नहीं|नही|व्यस्त|இல்ல|முடியாது|வேண்டாம்|பிஸி|வர முடியாது)(?![\\p{L}\\p{M}])" +
+  "(?<![\\p{L}\\p{M}])(?:tom+or+ow|tmrw|tmr|tom|kal|कल|நாளை\\S*|(?:அடுத்த|மறு) ?நாள்\\S*|naa?lai(?:kk?u)?)(?:\\s+[\\p{L}\\p{M}]+){0,2}?\\s+(?:no|not|won'?t|can'?t|cannot|impossible|nahi|nahin|nhi|busy|tough|difficult|hard|mushkil|नहीं|नही|व्यस्त|मुश्किल|இல்ல|முடியாது|வேண்டாம்|பிஸி|கஷ்டம்|வர முடியாது|mudiya\\w*|venaa?m|vendaa?m|kashtam|illa)(?![\\p{L}\\p{M}])" +
   "|(?:வேண்டாம்|வேணாம்|not|no) (?:நாளை\\S*|tomorrow)\\s*[.,!?]", "iu");
 
 type DayRule = [RegExp, (m: RegExpMatchArray) => DayRef];
 const g = (latin: string, tamil = "") => words(latin, tamil, "giu");
 // Order matters: "day after tomorrow" must be taken before "tomorrow".
 const DAY_RULES: DayRule[] = [
-  [g("(?:next )?day (?:after|of) (?:tom+or+ow|tmrw|tmr|tom)|tom+or+ow'?s next day|kal ke agle din|कल के अगले दिन|overmorrow|the day after|day after|kal ke baa?d(?: (?:wale|waale) din)?|parson?|parsoo?n?|कल के बाद|परसों|परसो", "நாளை[\\p{L}\\p{M}]*\\s?(?:மறு|அடுத்த) ?(?:நாள்|தினம்|நாளே)\\S*|நாளன்னைக்கு|naalai marunaal|nalai marunal|naalanniku"), () => ({ offset: 2 })],
+  [g("(?:next )?day (?:after|of) (?:tom+or+ow|tmrw|tmr|tom)|tom+or+ow'?s next day|kal ke agle din|कल के अगले दिन|overmorrow|the day after|day after|kal ke baa?d(?: (?:wale|waale) din)?|parson?|parsoo?n?|कल के बाद|परसों|परसो", "நாளை[\\p{L}\\p{M}]*\\s?(?:மறு|அடுத்த) ?(?:நாள்|தினம்|நாளே)\\S*|நாளன்னைக்கு|நாளைக்கு (?:அப்புறம்|பிறகு)|naalai marunaal|nalai marunal|naalanniku|naa?laikk?u (?:appuram|apram|aprom|adutha naal|marunaal)"), () => ({ offset: 2 })],
   [g("narso|narson|नरसों"), () => ({ offset: 3 })],
   [new RegExp(`(?<![\\p{L}\\p{N}])(?:in |after )(${N})\\s*days?|(?<![\\p{L}\\p{M}\\p{N}])(${N})\\s*(?:din|दिन)\\s*(?:(?:ke|के)\\s+)?(?:baa?d|mein|me|बाद|में)|(${N})\\s*(?:days? (?:later|from (?:now|today))|நாட்கள்|நாள்)\\S*`, "giu"),
     (m) => ({ offset: toNum(m[1] ?? m[2] ?? m[3]!) })],
@@ -66,14 +66,14 @@ const SLOT_RULES: SlotRule[] = [
   [g("after ?noons?|noon|mid ?day|(?:second|2nd|doosra|dusra) half|post.?lunch|din (?:me|mein)|दिन में|after lunch|lunch(?: ke)?(?: time)?|d[ou]-?p[ae]?h[ae]?r|दोपहर|दुपहर|दोपहेरे?|दुपर|दोपहरी|आफ्टरनून", "மதியம்|ஆப்டர்நூன்|ஆஃப்டர்நூன்|மத்தியான|பிற்பகல்|நண்பகல்|mathiya\\p{L}*|madhiya\\p{L}*"), () => "afternoon"],
   [g("evenings?|evng|eve|night|tonight|shaam|sham|shyam|saam|raat|rat|after (?:office|work)|office ke baa?d|शाम|सायं|संध्या[\\p{L}\\p{M}]*|सांझ|ईवनिंग|नाइट|sandhya|saa?njh|रात|(?:ऑफिस|दफ्तर) के बाद", "மாலை|ஈவினிங்|ஈவ்னிங்|நைட்|சாயங்கால|சாயந்திர|சாயந்தர|இரவு|ராத்திரி|maalai\\p{L}*|malai\\p{L}*|saaya\\p{L}*|saya\\p{L}*|raathiri|iravu"), () => "evening"],
   [/(?<=(?:tomorrow|tmrw|today|day)\s)a\.?m\.?(?![\p{L}])/giu, () => "morning"],
-  [new RegExp(`(?<![\\p{L}\\p{M}\\d])(${N})(?:[:.]?\\d{2})?[\\s-]*(?:(?:-|–|to|se|and|से)\\s*\\d{1,2}(?:[:.]\\d{2})?\\s*)?(a\\.?m|p\\.?m|o'? ?clock|baje|bje|बजे|மணி)`, "giu"), clockRule],
+  [new RegExp(`(?<![\\p{L}\\p{M}\\d])(${N})(?:[:.]?\\d{2})?[\\s-]*(?:(?:-|–|to|se|and|से)\\s*\\d{1,2}(?:[:.]\\d{2})?\\s*)?(a\\.?m|p\\.?m|o'? ?clock|baje|bje|बजे|மணி|mani(?![a-jl-z]))`, "giu"), clockRule],
   [/(?:after|before|by|around|at|from|post|between)\s+(\d{1,2})(?::\d{2})?(?!\d|\s*(?:days?|rs|st|nd|rd|th|jan|dec))()/giu, clockRule],
   [/(?<![\d:])(\d|1[0-2])\s*(?:(?:ke|k|के)\s+(?:baa?d|pehle|pahle|बाद|पहले)|(?:க்கு\s*)?(?:மேல|அப்புறம்|பிறகு))()/giu, clockRule],
   [/(?<!\d)([01]?\d|2[0-3]):[0-5]\d()/g, clockRule],
   [g("any ?time(?! (?:after|before|between|from|post|till|until))|kabhi bhi|kisi bhi time|whole day|all day|कभी भी|किसी भी समय|पूरे दिन", "எப்போது வேண்டுமானாலும்|எந்த நேரமும்"), () => "any"],
 ];
 
-const NEG_AFTER = /^(?:[\s]+(?!(?:nahi|nahin|nhi|not)\b)[\p{L}\p{M}']+){0,2}?\s+(?:nahi|nahin|nhi|nai|mat|not|no(?! problem| issue)|nah|impossible|mushkil|मुश्किल|नइखे|chhod\w*|छोड़\S*|won'?t|can'?t|isn'?t|doesn'?t|busy|(?:i'?m|am|be|is|are|was|were|going) (?:out|away)|travell?ing|bahar|baahar|व्यस्त|बिजी|बाहर|பிஸி|வெளிய\S*|नहीं|मत|வேண்டாம்|முடியாது|இல்லை|இல்ல(?![\p{L}\p{M}])|vendam|mudiyathu)(?![a-z\u0900-\u097f])(?!\s*(?:tha|thi|the|था|थी|थे|to|toh|तो)(?![\p{L}\p{M}]))/iu;
+const NEG_AFTER = /^(?:\s+(?:toh?|main|mai|mein|hum|तो|मैं|हम)(?![\p{L}\p{M}])){0,2}(?:[\s]+(?!(?:nahi|nahin|nhi|not)\b)[\p{L}\p{M}']+){0,2}?\s+(?:nahi|nahin|nhi|nai|mat|not|no(?! problem| issue)|nah|impossible|tough|difficult|hard|mushkil|मुश्किल|கஷ்டம்|kashtam|नइखे|chhod\w*|छोड़\S*|won'?t|can'?t|isn'?t|doesn'?t|busy|(?:i'?m|am|be|is|are|was|were|going) (?:out|away)|travell?ing|bahar|baahar|व्यस्त|बिजी|बाहर|பிஸி|வெளிய\S*|नहीं|मत|வேண்டாம்|முடியாது|இல்லை|இல்ல(?![\p{L}\p{M}])|vendaa?m|venaa?m|illa|mudiya\w*)(?![a-z\u0900-\u097f])(?!\s*(?:tha|thi|the|था|थी|थे|to|toh|तो)(?![\p{L}\p{M}]))/iu;
 const NEG_BEFORE = /(?<!\b(?:was|were|did|had)\s)(?:\bnot|\bno|\bdon'?t|\bcan'?t|\bcannot|\bwon'?t|\bexcept|\binstead of|\bbusy|\b(?:i'?m|am|be|is|are|was|were) (?:out|away)|\btravell?ing)(?:\s+(?:home|at|around|here|there|till|until|come|deliver|send|on|for|in|the|available|possible|be|do|it|free))*\s*$/iu;
 
 /** Finds every mention in order, drops the refused ones ("kal nahi, parso"), returns one value. */

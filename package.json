@@ -12,7 +12,7 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/tms-client.test.ts tests/reading.test.ts tests/safety.test.ts tests/agent.test.ts tests/voice.test.ts tests/http.test.ts",
+    "test": "tsx --test tests/tms-client.test.ts tests/reading.test.ts tests/lookalikes.test.ts tests/safety.test.ts tests/agent.test.ts tests/voice.test.ts tests/http.test.ts",
     "eval": "tsx eval/run.ts",
     "eval:live": "tsx eval/live.ts"
   },

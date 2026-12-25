@@ -48,7 +48,7 @@ const CHATTER = new RegExp(
 const NOTHING = /^(?:no|not|none|nil|n\/?a|nothing|nahi|nahin|nhi|nai|kuch nahi|pata nahi|i don'?t|don'?t|नहीं|नही|कुछ नहीं|पता नहीं|இல்லை|இல்ல|எதுவும்|தெரிய)(?![\p{L}])/iu;
 
 /** "Security ke paas chhod do": somebody who can take the parcel, not a place. */
-const PERSON = /^(?:(?:the|my|our|mere|meri|hamare|मेरे|मेरी|हमारे)\s+)?(?:security(?: guard)?|guard|watchman|padosi|neighbou?rs?|bhai|behe?n|mummy|maa|papa|wife|husband|beta|beti|mother|father|brother|sister|reception|aap|tum|un|us|kis|गार्ड|सिक्योरिटी|चौकीदार|पड़ोसी|भाई|बहन|मम्मी|माँ|मां|पापा|पत्नी|पति|बेटा|बेटी|आप|उन|उस|किस)$/iu;
+const PERSON = /^(?:(?:the|my|our|mere|meri|hamare|parcel|packet|order|मेरे|मेरी|हमारे|पार्सल)\s+)*(?:security(?: guard)?|guard|watchman|padosi|neighbou?rs?|bhai|behe?n|mummy|maa|papa|wife|husband|beta|beti|mother|father|brother|sister|reception|seller|sender|shop ?keeper|du[kc]aa?nda+r|aap|tum|un|us|kis|विक्रेता|सेलर|दुकानदार|गार्ड|सिक्योरिटी|चौकीदार|पड़ोसी|भाई|बहन|मम्मी|माँ|मां|पापा|पत्नी|पति|बेटा|बेटी|आप|उन|उस|किस)$/iu;
 
 const LEAD = new RegExp(
   "^(?!(?:ghar|घर)\\s*(?:no|number|नं|नंबर)\\.?\\s*\\d)" + // "ghar no 8" is the house number itself
@@ -114,7 +114,8 @@ export function parseAddress(message: string, expecting = false): ParsedAddress 
   }
 
   // 3. Line 1: from the first to the last chunk that looks like an address.
-  const protectedDots = text.replace(/\b(h\.?\s?no|d\.?\s?no|no|st|rd|opp|apt|bldg|dr)\./gi, "$1 ");
+  // "Flat no. 12" is one piece. "Tomorrow no. Day after is fine" is two.
+  const protectedDots = text.replace(/\b(no)\.(?=\s*[a-z]{0,2}[\s/-]?\d)|\b(st|rd|opp|apt|bldg|dr)\./gi, "$1$2 ");
   const sentences = protectedDots.split(/(?<=[\p{L}\p{M}\p{N}\u0001])[.।:!?]\s+|[\n।]/u);
   const lines: string[] = [];
   const leftovers: string[] = [];

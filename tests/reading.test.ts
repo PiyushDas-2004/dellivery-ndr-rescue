@@ -57,6 +57,11 @@ describe("day and time words", () => {
     ["not today. tomorrow 10-12", { offset: 1 }, "morning"], ["4-6 friday", { weekday: 5 }, "evening"], ["25-12 morning", { dayOfMonth: 25, month: 12 }, "morning"],
     ["office closes at 5 so anytime after that tomorrow", { offset: 1 }, "evening"], ["out of station till tomorrow night, day after works, first half", { offset: 2 }, "morning"],
   );
+  cases.push(
+    ["Tomorrow is tough. Next day, in the morning", { offset: 2 }, "morning"], ["Kal toh main free nahi hoon, parso subah try karna", { offset: 2 }, "morning"],
+    ["நாளை கொஞ்சம் கஷ்டம். மறுநாள் காலையில", { offset: 2 }, "morning"], ["Naalaiku mudiyadhu, naalaikku appuram morning la vandhunga", { offset: 2 }, "morning"],
+    ["Naalaikku 5 mani ku appuram vaanga", { offset: 1 }, "evening"], ["Kal bhej do aaj nahi", { offset: 1 }, null], ["It was hard to find you today, come tomorrow", { offset: 1 }, null],
+  );
   for (const [text, day, slot] of cases) test(text, () => assert.deepEqual(parseWhen(text), { day, slot }));
 });
 

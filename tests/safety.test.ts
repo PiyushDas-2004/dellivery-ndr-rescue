@@ -191,6 +191,19 @@ describe("STOP", () => {
     }
   });
 
+  test("a customer who complains that nobody called is not opted out, and can still book", async () => {
+    freezeClock(TUESDAY);
+    const w = await world();
+    try {
+      const parcel = w.tms.add({});
+      const chat = await w.play(parcel.awb, ["Mere number pe call nahi aaya tha", "kal shaam ko bhej do", "haan"]);
+      assert.equal(w.tms.shipment(parcel.awb).opted_out, false);
+      assert.equal(chat.conv.outcome, "reattempt");
+    } finally {
+      await w.close();
+    }
+  });
+
   test("in one TMS account does not silence the same phone in another account", async () => {
     const w = await world();
     try {

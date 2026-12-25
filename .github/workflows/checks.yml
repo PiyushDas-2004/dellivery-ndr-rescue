@@ -14,7 +14,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      # 1,388 labelled conversations. The local TMS loses 15% of its answers to writes.
+      # 1,573 labelled conversations. The local TMS loses 15% of its answers to writes.
       - run: npm run eval -- data/*.jsonl
       - name: The same tests on a real Postgres server, as in production
         run: |
