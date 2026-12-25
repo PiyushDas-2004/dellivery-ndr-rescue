@@ -48,13 +48,13 @@ We had no Claude key while building, so **Claude itself is not measured yet**. T
 
 | Conversations | Right |
 |---|---|
-| 42 that the rules had missed on their first run | 40 (95.2%) |
+| 42 that the rules had missed on their first run | 38 (90.5%) |
 | 40 picked at random from round 6 | 34 (85.0%) |
 
 So a small model helps where the rules fail, but overall it is no better than they are: 85% against 87%. An AI reader is not an improvement by itself. Its misses led to three guards in the code:
 
 - It left out a day or a time: the rules fill the gap.
-- It answered Hindi script in Latin letters: the customer's own script now decides. This was two of the six misses, and we have not re-run the 40 since.
+- It answered Hindi script in Latin letters: the customer's own script now decides. This was four of the ten misses, and we have not re-run the two sets since.
 - It got a day or time wrong: the read-back before every booking is there for this.
 
 With a key, `LLM_API_KEY=... npm run eval -- data/cases_round6.jsonl` gives the number for Claude. Do this before switching it on for customers.
