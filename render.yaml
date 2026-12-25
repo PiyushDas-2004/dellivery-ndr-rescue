@@ -4,7 +4,7 @@ services:
     name: dellivery-ndr-rescue
     runtime: docker
     region: singapore
-    plan: starter # the free plan sleeps: reminders stop and the first request is slow
+    plan: 0.5c-512mb # the free plan sleeps: reminders stop and the first request is slow
     numInstances: 1 # locks and the rate limiter live in memory
     healthCheckPath: /healthz
     envVars:
@@ -21,4 +21,5 @@ services:
 databases:
   - name: ndr-rescue-db
     region: singapore
-    plan: basic-256mb
+    plan: 0.1c-256mb
+    ipAllowList: [] # only our own service can reach it

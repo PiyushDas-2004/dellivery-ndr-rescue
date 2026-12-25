@@ -16,9 +16,16 @@ jobs:
       - run: npm test
       # 1,388 labelled conversations. The local TMS loses 15% of its answers to writes.
       - run: npm run eval -- data/*.jsonl
+      - name: The same tests on a real Postgres server, as in production
+        run: |
+          docker run -d --name pg -p 5432:5432 -e POSTGRES_PASSWORD=test postgres:17
+          for i in $(seq 30); do docker exec pg pg_isready -h localhost -U postgres && break; sleep 1; done
+          npm test
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@localhost:5432/postgres
       - run: docker build -t ndr-rescue .
       - name: The image starts and answers
         run: |
-          docker run -d --name app -p 3000:3000 ndr-rescue
+          docker run -d --name app --network host -e DATABASE_URL=postgres://postgres:test@localhost:5432/postgres ndr-rescue
           for i in $(seq 30); do curl -fs localhost:3000/healthz && exit 0; sleep 1; done
           docker logs app; exit 1
