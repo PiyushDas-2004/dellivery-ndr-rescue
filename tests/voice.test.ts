@@ -119,7 +119,7 @@ describe("the call", () => {
   });
   test("no calls at night, and none for brands that do not want them", async () => {
     const { awb } = tms.add({ brand: "Snitch" });
-    const { id } = await w.play(awb, []);
+    const { id } = (await agent.start(tenant, awb, "live")).conversation;
     freezeClock("2026-12-22T22:30:00+05:30");
     await assert.rejects(agent.callCustomer(id, "Fatima"), /9:00/);
     freezeClock("2026-12-22T12:00:00+05:30");
@@ -128,5 +128,11 @@ describe("the call", () => {
     await agent.onTimer(id, true);
     const conv = (await repo.conversation(id))!;
     assert.deepEqual([conv.state, conv.call_state], ["needs_ops", null]);
+  });
+  test("a chat started through the test hooks can be called at night", async () => {
+    const { id } = await w.play(tms.add().awb, []);
+    freezeClock("2026-12-22T22:30:00+05:30");
+    await agent.callCustomer(id, "Fatima");
+    assert.ok(calls.isRinging((await repo.conversation(id))!));
   });
 });

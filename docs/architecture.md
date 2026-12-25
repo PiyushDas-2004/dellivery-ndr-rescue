@@ -29,7 +29,7 @@ One Node process, one Postgres database, no build step for the pages.
 4. `policy.ts` turns (what we know, what they said) into (what we know now, which templates to send, what to save). It does no I/O, so every business rule is in one file and can be tested directly.
 5. Nothing is saved until the customer says yes to a read-back with exact dates. Then the writes go through the outbox, address before slot, and the customer gets the confirmation.
 
-No answer: one reminder after 30 minutes, one phone call an hour later, then the desk. All of it between 9:00 and 21:00 only.
+No answer: one reminder after 30 minutes, one phone call an hour later, then the desk. All of it between 9:00 and 21:00 only, except for test shipments.
 
 ## The phone call
 

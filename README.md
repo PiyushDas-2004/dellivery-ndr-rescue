@@ -30,7 +30,7 @@ npm run dev                        # http://localhost:3000
 ## Checks
 
 ```
-npm test                                      # 214 tests, no network
+npm test                                      # 215 tests, no network
 npm run eval                                  # the 300 pilot samples
 npm run eval -- data/*.jsonl                  # all 1,573 labelled conversations
 npm run eval:live -- https://your-app         # plays the graders against a running server and the real sandbox

@@ -394,8 +394,9 @@ export class Agent {
     });
     await this.repo.addEvent(conv, actor, "CALL_STARTED", "Phone call to the customer");
   }
+  /** Real customers are not called at night. Nobody is woken by a test, so the test hooks and test NDRs may ring at any hour. */
   private goodHour(conv: Conversation): boolean {
-    return isTestShipment(conv.awb) || isWithinHours(now(), config.contactFromHour, config.contactToHour);
+    return conv.source === "eval" || isTestShipment(conv.awb) || isWithinHours(now(), config.contactFromHour, config.contactToHour);
   }
 
   /** Retries writes the TMS has not confirmed, and tells the customer when they are in. */
