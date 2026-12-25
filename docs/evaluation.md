@@ -64,7 +64,7 @@ With a key, `LLM_API_KEY=... npm run eval -- data/cases_round6.jsonl` gives the 
 
 ## Against the real sandbox
 
-`npm run eval:live -- <url>` calls the two test hooks of a running server like the graders do, then reads the real TMS. Last run on 26 December 2026, on the production build on our own machine: **12 of 12**. Most calls took under a second; the slowest took 10.3 s because the sandbox answered with a 429 and the agent waited it out.
+`npm run eval:live -- <url>` calls the two test hooks of a running server like the graders do, then reads the real TMS. Last run on 26 December 2026, on the live link: **12 of 12**, slowest call 2.4 s. An earlier run on our own machine had one call of 10.3 s: the sandbox answered with a 429 and the agent waited it out.
 
 ## Cost per rescued shipment
 
