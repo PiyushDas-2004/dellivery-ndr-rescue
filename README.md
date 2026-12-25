@@ -67,7 +67,7 @@ Brand tone, languages, allowed actions, calls and the pilot switch start from [c
 
 ## Deploy
 
-It needs **one instance that never sleeps** (it polls, sends reminders and retries writes) and a Postgres database. Serverless hosts do not fit. The [Dockerfile](Dockerfile) runs on any container host. [render.yaml](render.yaml) sets up the service and the database on Render.
+It needs **one instance that never sleeps** (it polls, sends reminders and retries writes) and a Postgres database. Serverless hosts do not fit. The [Dockerfile](Dockerfile) runs on any container host. On Railway: add a Postgres database and this repo to one project, set `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `TMS_API_KEY` and `EVAL_HOOKS_ENABLED=true`, and give the service a domain. [railway.json](railway.json) holds the rest.
 
 ## Where things are
 
