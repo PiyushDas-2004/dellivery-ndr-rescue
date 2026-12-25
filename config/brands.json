@@ -1,0 +1,13 @@
+{
+  "default": {"pilot": false, "tone": "friendly", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "Bewakoof": {"pilot": true, "tone": "friendly", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "boAt": {"pilot": true, "tone": "friendly", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "Mamaearth": {"pilot": true, "tone": "friendly", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "Plum": {"pilot": true, "tone": "friendly", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "Snitch": {"pilot": true, "tone": "friendly", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "The Souled Store": {"pilot": false, "tone": "friendly", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "Sugar Cosmetics": {"pilot": false, "tone": "friendly", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "Bombay Shaving Co": {"pilot": false, "tone": "formal", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "Lenskart Lite": {"pilot": false, "tone": "formal", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true},
+  "Wakefit": {"pilot": false, "tone": "formal", "languages": ["en", "hinglish", "hi", "ta"], "actions": ["reattempt", "address", "prepaid", "rto"], "voice": true}
+}

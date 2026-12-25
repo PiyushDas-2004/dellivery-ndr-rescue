@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex">
+  <title>Delivery chat</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/chat.css">
+</head>
+<body>
+  <main class="phone">
+    <header>
+      <span class="avatar" id="avatar" aria-hidden="true"></span>
+      <div><h1 id="title">Dellivery</h1><p id="subtitle" role="status">Loading…</p></div>
+    </header>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <form id="form">
+      <textarea id="text" rows="1" aria-label="Your message" placeholder="Message" maxlength="2000"></textarea>
+      <button aria-label="Send" id="send"></button>
+    </form>
+    <section class="call" id="call" hidden aria-label="Phone call"></section>
+  </main>
+  <script type="module" src="/chat.js"></script>
+</body>
+</html>

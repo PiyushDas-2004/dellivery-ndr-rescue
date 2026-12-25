@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NDR desk</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="app">
+  <nav class="rail" aria-label="Views">
+    <h1>NDR desk</h1>
+    <div id="queues"></div>
+    <hr>
+    <button id="open-insights">Insights</button>
+    <button id="open-brands">Brand settings</button>
+    <div class="rail-end">
+      <label>You are <input id="me" maxlength="40" autocomplete="off"></label>
+      <p id="feed"></p>
+    </div>
+  </nav>
+
+  <main>
+    <header class="strip">
+      <dl id="numbers"></dl>
+      <div class="row">
+        <select id="source" aria-label="Which conversations">
+          <option value="">All sources</option>
+          <option value="live">Live only</option>
+          <option value="simulated">Simulated only</option>
+          <option value="eval">Automated tests only</option>
+        </select>
+        <button id="simulate">Simulate 10 customers</button>
+        <button class="primary" id="open-new">New test NDR</button>
+      </div>
+    </header>
+
+    <div class="panes" id="inbox">
+      <section class="pane list" aria-label="Shipments">
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search name or AWB" aria-label="Search name or AWB">
+          <div class="selects">
+            <select id="reason" aria-label="Failure reason"><option value="">Reason</option></select>
+            <select id="brand" aria-label="Brand"><option value="">Brand</option></select>
+            <select id="language" aria-label="Language"><option value="">Language</option></select>
+          </div>
+        </div>
+        <div id="list"></div>
+        <div class="pager"><button id="prev">Previous</button><span class="muted" id="count"></span><button id="next">Next</button></div>
+      </section>
+      <section class="pane middle" id="middle" aria-label="Conversation"></section>
+      <section class="pane side" id="side" aria-label="Shipment details"></section>
+    </div>
+    <div class="insights" id="insights" hidden></div>
+  </main>
+
+  <dialog id="new-dialog">
+    <h2>New test NDR</h2>
+    <p class="muted">Creates a failed delivery in the TMS sandbox. The agent writes to the customer at once. You play the customer on the phone next to the conversation.</p>
+    <form method="dialog" id="new-form">
+      <label>Why the delivery failed <select name="reason_code"></select></label>
+      <label>Customer's language <select name="language"></select></label>
+      <label>Customer's name <input name="customer_name" value="Asha" maxlength="40" required></label>
+      <div class="row"><button class="primary" value="ok">Create and contact</button><button value="cancel" formnovalidate>Cancel</button></div>
+    </form>
+  </dialog>
+  <dialog id="brands-dialog">
+    <h2>Brand settings</h2>
+    <p class="muted">Changes apply to the next message.</p>
+    <form method="dialog" id="brands-form"></form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/console.js"></script>
+</body>
+</html>
