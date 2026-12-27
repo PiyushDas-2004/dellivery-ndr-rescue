@@ -37,7 +37,32 @@ The call is a second way into the same agent, not a second agent. A key press se
 
 There is no speech recognition, on purpose: it would send the customer's voice, with any address in it, to a third party. For the same reason an address is never taken on the call; the agent asks for it in the chat. To move this to a real phone line, a provider's webhook calls the same `answer` and `press`.
 
-## Decisions and what they cost us
+## Data model
+
+Eight Postgres tables, created in [src/db.ts](src/db.ts).
+
+```mermaid
+erDiagram
+  tenants ||--o{ ndrs : "has"
+  ndrs ||--o{ conversations : "is discussed in"
+  conversations ||--o{ messages : "contains"
+  conversations ||--o{ events : "timeline"
+  conversations ||--o{ writebacks : "outbox"
+  conversations ||--o{ llm_calls : "cost and proof"
+```
+
+| Table | One row is |
+|---|---|
+| `tenants` | A TMS account: the live one, or one per key used in the test hooks |
+| `ndrs` | A failed delivery, as the TMS sent it |
+| `conversations` | One chat: state, outcome, language, timer, and a JSON draft of what the agent knows so far |
+| `messages` | One line from the customer, the agent or the desk |
+| `events` | One step in the shipment's timeline |
+| `writebacks` | One TMS write, stored before it is sent. Its id is the Idempotency-Key |
+| `opt_outs` | A hash of a phone number that said STOP, never the number itself |
+| `llm_calls` | One AI call: the masked prompt, tokens and cost |
+
+## Trade-offs: decisions and what they cost us
 
 **The AI reads, code decides, templates speak.** The model cannot promise a discount, invent a phone number or call the TMS, because it only fills in a form. If it is down, slow or over its daily budget, the rules take over. *Cost:* answers sound less free, and a new kind of question needs a new template.
 

@@ -20,12 +20,31 @@ npx tsx scripts/new-tenant.ts      # prints a TMS sandbox key, put it in .env
 npm run dev                        # http://localhost:3000
 ```
 
+## Test logins
+
+**None needed.** The live console opens without a login, so it can be tested right away. The TMS behind it is the sandbox: no real customers. Setting `CONSOLE_PASSWORD` puts a login in front of the console. The test hooks take your own `tms_api_key` in each call.
+
 ## Try it in three minutes
 
 1. **New test NDR** creates a failed delivery and contacts the customer. You are the customer, on the phone next to the conversation. Write in any of the four languages, or tap an answer.
 2. **Call customer** makes that phone ring. Pick up and use the keys.
 3. **Take over**, send a ready sentence, book a slot. The Timeline tab shows every step and what the TMS answered.
 4. **Simulate 10 customers** fills the console with scripted chats, always labelled "simulated". **Insights** then shows where rescues fail.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| M1 Discovery note | Done: [docs/discovery.md](docs/discovery.md) |
+| M2 TMS client: paging, rate limit, retries, idempotency, webhook | Live |
+| M3 Conversation agent in English, Hinglish, Hindi, Tamil | Live, rules only. The Claude reader is built but switched off and not measured yet |
+| M4 Write-back and timeline | Live |
+| M5 Ops console: queue, takeover, insights | Live |
+| M6 Safety: PII masking, no promises, STOP | Live |
+| G1 Evaluation and cost per rescue | Done: [docs/evaluation.md](docs/evaluation.md) |
+| G2 Settings per brand | Live |
+| Bonus: voice call | Live, simulated in the browser: it rings, speaks and takes keys. No real phone line |
+| Bonus: pincode check, replies in Hindi and Tamil script | Live |
 
 ## Checks
 
@@ -82,6 +101,16 @@ public/         the console and the customer's phone (plain HTML and JavaScript)
 eval/, data/    evaluation and its conversations
 tests/          tests and a fake TMS that loses answers on demand
 ```
+
+## AI usage log
+
+| Where | What AI did |
+|---|---|
+| Code, tests, documents | Written with Claude Code (Claude Opus 5.6), working from the brief and Piyush's instructions |
+| Decisions by Piyush | Goals and priorities, the host (Railway, no paid plan), going live, and every merge into `main` up to submission day |
+| Test conversations | Rounds 5, 6 and 8 were written by AI models, and the expected answers were set with Claude Code. See [docs/evaluation.md](docs/evaluation.md) |
+| Second reader experiment | Gemma 4 E4B on a laptop, for measuring only |
+| In the running product | No AI model is switched on. Rules read the messages. With `LLM_API_KEY`, Claude reads too, and gets masked text only |
 
 ## Not built
 
