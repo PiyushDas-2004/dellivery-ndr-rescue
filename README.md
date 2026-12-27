@@ -6,7 +6,7 @@ An agent that writes to customers after a failed cash-on-delivery attempt, finds
 |---|---|
 | **Live console** | <https://dellivery-ndr-rescue-production-24013f82.up.railway.app> |
 | [Discovery note](docs/discovery.md) | Users, metrics, scope, risks |
-| [Architecture](docs/architecture.md) | How it works, why, what the TMS really does, known limits |
+| [Architecture](ARCHITECTURE.md) | How it works, why, what the TMS really does, known limits |
 | [Evaluation](docs/evaluation.md) | Accuracy on 1,573 conversations, cost per rescue |
 
 ## Run it

@@ -1,7 +1,7 @@
 /**
  * Runs jobs with the same key one after the other. Two quick messages from one customer, or a message
  * and a timer, can then never act on the same conversation at the same time.
- * In-process, so the service runs as a single instance (see docs/architecture.md for scaling out).
+ * In-process, so the service runs as a single instance (see ARCHITECTURE.md for scaling out).
  */
 const tails = new Map<string, Promise<unknown>>();
 

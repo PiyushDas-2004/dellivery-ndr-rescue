@@ -109,7 +109,7 @@ const en = {
   a_where: () => "The parcel is with our local delivery team, waiting for the next attempt.",
   a_safe: (v: Vars) => `This is about your ${v.brand} order: ${v.item}, ₹${v.amount}. We never ask for an OTP, PIN or card number in this chat.`,
   a_time: () => "I cannot give an exact time. You can choose a day, and morning, afternoon or evening.",
-  // The phone call to customers who do not answer. Keys instead of speech: see docs/architecture.md.
+  // The phone call to customers who do not answer. Keys instead of speech: see ARCHITECTURE.md.
   call_hello: (v: Vars) => `Hello, this is an automatic call from Dellivery, the courier for your ${v.brand} order: ${v.item}. We could not deliver it.`,
   call_press: (v: Vars) => `For ${v.label}, press ${v.key}.`,
   call_always: () => "To talk to a person, press 0. To stop all messages and calls, press 9.",
